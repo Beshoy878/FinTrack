@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-layer-group logo-icon"></i>
+                <span>FinTrack</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard">
+                    <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                </li>
+                <li data-page="transactions">
+                    <i class="fas fa-wallet"></i> <span>Transactions</span>
+                </li>
+                <li id="nav-add-transaction">
+                    <i class="fas fa-plus-circle"></i> <span>Add Transaction</span>
+                </li>
+                <li data-page="categories">
+                    <i class="fas fa-tags"></i> <span>Categories</span>
+                </li>
+                <li data-page="settings">
+                    <i class="fas fa-cog"></i> <span>Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Section -->
+            <header class="top-header">
+                <h1 id="page-title">Dashboard</h1>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <div class="icon-btn" id="notifications-btn" style="position: relative;">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">3</span>
+                        <!-- Notifications Dropdown -->
+                        <div class="dropdown-menu" id="notifications-dropdown">
+                            <h4>Recent Alerts</h4>
+                            <ul>
+                                <li><i class="fas fa-shopping-cart" style="color:var(--danger-color)"></i> Grocery
+                                    payment processed</li>
+                                <li><i class="fas fa-money-bill-wave" style="color:var(--success-color)"></i> Paycheck
+                                    deposited!</li>
+                                <li><i class="fas fa-exclamation-circle" style="color:#f59e0b"></i> Shopping budget at
+                                    80%</li>
+                            </ul>
+                            <div class="dropdown-footer">Mark all as read</div>
+                        </div>
+                    </div>
+                    <div class="user-avatar" id="profile-btn" style="position: relative; cursor: pointer;">
+                        JD
+                        <!-- Profile Dropdown -->
+                        <div class="dropdown-menu profile-menu" id="profile-dropdown">
+                            <div class="dropdown-header">
+                                <h4>John Doe</h4>
+                                <p>johndoe@email.com</p>
+                            </div>
+                            <ul>
+                                <li><i class="far fa-user"></i> Public Profile</li>
+                                <li><i class="fas fa-cog"></i> Account Settings</li>
+                                <li style="color:var(--danger-color)"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page View -->
+            <section id="dashboard-page" class="page active">
+                <div class="summary-cards">
+                    <div class="card summary-card">
+                        <div class="card-info">
+                            <h3>Total Balance</h3>
+                            <h2 id="total-balance" class="balance-text">$12,450</h2>
+                        </div>
+                        <div class="card-icon balance-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="card-info">
+                            <h3>Total Income</h3>
+                            <h2 id="total-income" class="success-text">$5,850</h2>
+                        </div>
+                        <div class="card-icon success-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="card-info">
+                            <h3>Total Expenses</h3>
+                            <h2 id="total-expense" class="danger-text">$2,345</h2>
+                        </div>
+                        <div class="card-icon danger-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card chart-card overview-chart">
+                        <h3>Financial Overview</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card category-chart">
+                        <h3>Expense by Category</h3>
+                        <div class="canvas-wrapper doughnut-wrapper">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card recent-transactions-card">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="view-all-btn" id="view-all-link">View All</button>
+                    </div>
+                    <ul id="recent-transaction-list" class="transaction-list">
+                        <!-- JS injects recent transactions here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Transactions List Page View -->
+            <section id="transactions-page" class="page">
+                <div class="card full-height">
+                    <div class="card-header">
+                        <h3>All Transactions</h3>
+                        <div class="filters">
+                            <select id="filter-type">
+                                <option value="all">All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                            <button class="btn primary-btn" id="open-modal-btn">
+                                <i class="fas fa-plus"></i> Add New
+                            </button>
+                        </div>
+                    </div>
+                    <ul id="all-transaction-list" class="transaction-list extended-list">
+                        <!-- JS injects all transactions here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Categories Page View -->
+            <section id="categories-page" class="page">
+                <div class="card-header" style="justify-content: flex-end;">
+                    <button class="btn primary-btn" id="add-category-btn">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Cards injected by JS -->
+                </div>
+            </section>
+
+            <!-- Settings Page View -->
+            <section id="settings-page" class="page">
+                <div class="card full-height" style="max-width: 600px; margin: 0 auto;">
+                    <div class="card-header">
+                        <h3>App Settings</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Default Currency</label>
+                            <select id="currency-select">
+                                <option value="$">USD ($)</option>
+                                <option value="€">EUR (€)</option>
+                                <option value="£">GBP (£)</option>
+                                <option value="E£">EGP (E£)</option>
+                                <option value="﷼">SAR (﷼)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Budget Reset Date</label>
+                            <input type="number" id="budget-reset-date" min="1" max="31" value="1">
+                        </div>
+                        <h4 style="margin: 2rem 0 1rem; color: var(--danger-color)">Danger Zone</h4>
+                        <div class="form-group">
+                            <button class="btn full-width"
+                                style="background: var(--danger-bg); color: var(--danger-color); padding: 14px; font-size: 1rem;"
+                                id="clear-data-btn">
+                                <i class="fas fa-trash-alt"></i> Delete All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Form for Add/Edit Transaction -->
+    <div class="modal-overlay" id="transaction-modal">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Transaction</h3>
+                <button class="close-btn" id="close-modal-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>Transaction Type</label>
+                    <div class="type-toggle">
+                        <input type="radio" id="type-expense" name="type" value="expense" checked>
+                        <label for="type-expense">Expense</label>
+
+                        <input type="radio" id="type-income" name="type" value="income">
+                        <label for="type-income">Income</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="amount">Amount ($)</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <optgroup label="Expense" id="expense-categories">
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                        </optgroup>
+                        <optgroup label="Income" id="income-categories" style="display: none;">
+                            <option value="Salary">Salary</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Investments">Investments</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Title / Description</label>
+                    <input type="text" id="description" placeholder="e.g. Grocery Shopping" required>
+                </div>
+
+                <button type="submit" class="btn primary-btn full-width">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Form for Add Category -->
+    <div class="modal-overlay" id="category-modal">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3>Add New Category</h3>
+                <button class="close-btn" id="close-cat-modal-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="cat-name">Category Name</label>
+                    <input type="text" id="cat-name" placeholder="e.g. Travel" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="cat-budget">Monthly Budget</label>
+                        <input type="number" id="cat-budget" placeholder="0.00" step="0.01" min="1" required>
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="cat-color">Color & Style</label>
+                        <select id="cat-color" required>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="purple">Purple</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Add Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
